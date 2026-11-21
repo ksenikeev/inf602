@@ -1,4 +1,4 @@
-public class Figure {
+public abstract class Figure {
     /* black, white */
     protected String color;
 
@@ -25,9 +25,7 @@ public class Figure {
         return (char)(column + 'a');
     }
 
-    public boolean isPossibleStep(char c, int pos) {
-        return false;
-    }
+    public abstract boolean isPossibleStep(char c, int pos);
 
     public int convertCharToColumnIndex(char c) {
         if ('A' <= c && c <= 'H') return c - 'A';

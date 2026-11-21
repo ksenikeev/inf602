@@ -1,9 +1,9 @@
 public class Main {
     public static void main(String[] args) {
-        Figure figure = new Figure();
-
-        ChessDesk desk = new ChessDesk();
-
-        desk.setFigure(figure, 'E', 4);
+        System.out.println('\u2656');
+        Game game = new Game();
+        // game.show()
+        //game.step(...)
+        // game.show()
     }
 }

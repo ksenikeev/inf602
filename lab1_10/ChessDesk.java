@@ -20,4 +20,9 @@ public class ChessDesk {
 
         return 1;
     }
+
+    // на реализацию
+    public Figure getFigure(char c, int pos) {
+        return null;
+    }
 }

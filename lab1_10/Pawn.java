@@ -1,6 +1,7 @@
 /** Пешка */
 public class Pawn extends Figure {
 
+    @Override
     public boolean isPossibleStep(char c, int pos) {
         int row = pos - 1;
         int column = convertCharToColumnIndex(c);
