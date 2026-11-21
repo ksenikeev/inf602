@@ -11,26 +11,27 @@ public class Snake extends Animal {
         // 0 - направо, 1 - направо по диагонали, ...
         int step = random.nextInt(5);
         int newX = xPos, newY = yPos;
+        int newDirection = direction;
         switch (step) {
             case 0: {
-                switch (direction) {
+                switch (newDirection) {
                     case 0: newX = xPos + 1;
-                            direction = 3;
+                            newDirection = 3;
                             break;
                     case 1: newY = yPos + 1;
-                        direction = 0;
+                        newDirection = 0;
                         break;
                     case 2: newX = xPos - 1;
-                        direction = 1;
+                        newDirection = 1;
                         break;
                     case 3: newY = yPos - 1;
-                        direction = 2;
+                        newDirection = 2;
                         break;
                 }
                 break;
             }
             case 1: {
-                switch (direction) {
+                switch (newDirection) {
                     case 0: newX = xPos + 1;
                         newY = yPos + 1;
                         break;
@@ -47,7 +48,7 @@ public class Snake extends Animal {
                 break;
             }
             case 2: {
-                switch (direction) {
+                switch (newDirection) {
                     case 0: newY = yPos + 1;
                         break;
                     case 1: newX = xPos - 1;
@@ -60,7 +61,7 @@ public class Snake extends Animal {
                 break;
             }
             case 3: {
-                switch (direction) {
+                switch (newDirection) {
                     case 0: newX = xPos - 1;
                         newY = yPos + 1;
                         break;
@@ -77,22 +78,28 @@ public class Snake extends Animal {
                 break;
             }
             case 4: {
-                switch (direction) {
+                switch (newDirection) {
                     case 0: newX = xPos - 1;
-                        direction = 1;
+                        newDirection = 1;
                         break;
                     case 1: newY = yPos - 1;
-                        direction = 2;
+                        newDirection = 2;
                         break;
                     case 2: newX = xPos + 1;
-                        direction = 3;
+                        newDirection = 3;
                         break;
                     case 3: newY = yPos + 1;
-                        direction = 0;
+                        newDirection = 0;
                         break;
                 }
                 break;
             }
+        }
+
+        if (newX >= 0 && newX <= 999 && newY >= 0 && newY <= 999) {
+            xPos = newX;
+            yPos = newY;
+            direction = newDirection;
         }
     }
 }
