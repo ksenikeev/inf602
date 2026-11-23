@@ -5,8 +5,8 @@ public class Somebody extends Animal {
     @Override
     public void move() {
         Random random = new Random();
-        xPos = random.nextInt(999);
-        yPos = random.nextInt(999);
+        xPos += random.nextInt(-600,600);
+        yPos += random.nextInt(-600, 600);
     }
 
     public Somebody(String name, int xPos, int yPos) {

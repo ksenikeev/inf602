@@ -6,10 +6,13 @@ public class Game {
     private int[] rect = {200, 200, 300, 270};
 
     private Animal[] gamers;
-    public Game() {
+    private ISendWinners sendWinners;
+
+    public Game(ISendWinners sendWinners) {
         gamers = new Animal[countGamer];
         gamers[0] = new Snake("Python", 500, 0);
         gamers[1] = new Somebody("somebody", 500, 0);
+        this.sendWinners = sendWinners;
     }
     public void startGame() {
         boolean isWinners = false;
@@ -25,6 +28,8 @@ public class Game {
                     System.out.println(winners[i].getName());
                 }
             }
+
+            sendWinners.send(winners);
         }
     }
 
