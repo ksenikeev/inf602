@@ -15,6 +15,9 @@ public class Node {
     public IEntry getValue() {
         return value;
     }
+    public void setValue(IEntry value) {
+        this.value = value;
+    }
     public Node getNext() {
         return next;
     }
