@@ -78,9 +78,9 @@ public class MapImpl implements IMap {
     }
 
     @Override
-    public String remove(int key) {
+    public String remove(int key) throws KeyNotFoundException {
         if (first == null) {
-            return null;
+            throw new KeyNotFoundException("Структура пустая");
         }
         Node prev = null;
         String value;
@@ -102,11 +102,22 @@ public class MapImpl implements IMap {
                 return value;
             }
         }
-        return null;
+        throw new KeyNotFoundException("Не удалось удалить запись по ключу " + key);
     }
 
     @Override
     public int size() {
         return size;
+    }
+    @Override
+    public String toString() {
+        Node current=first;
+        String result="";
+
+        for (int i=0;i<size;i++){
+            result += current.getValue().toString() + ", " ;
+            current = current.getNext();
+        }
+        return result;
     }
 }

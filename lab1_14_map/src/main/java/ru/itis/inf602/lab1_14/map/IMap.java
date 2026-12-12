@@ -5,7 +5,8 @@ public interface IMap {
     String get(int key) throws KeyNotFoundException;
     int[] keys();
     String[] values();
-    String remove(int key);
+    String remove(int key) throws KeyNotFoundException;
     int size();
+
 
 }
