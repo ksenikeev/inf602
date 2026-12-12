@@ -1,0 +1,21 @@
+package ru.itis.inf602.lab1_14.map;
+
+public class Node {
+    private IEntry value;
+    private Node next;
+
+    public Node(IEntry value) {
+        this.value = value;
+    }
+
+    public void setNext(Node next) {
+        this.next = next;
+    }
+
+    public IEntry getValue() {
+        return value;
+    }
+    public Node getNext() {
+        return next;
+    }
+}
