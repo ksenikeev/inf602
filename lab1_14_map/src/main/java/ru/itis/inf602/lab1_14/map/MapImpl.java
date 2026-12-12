@@ -57,21 +57,56 @@ public class MapImpl implements IMap {
 
     @Override
     public int[] keys() {
-        return null;
+        int[] keys = new int[size];
+        Node current = first;
+        for (int i = 0; i < size; i++) {
+            keys[i] = current.getValue().getKey();
+            current = current.getNext();
+        }
+        return keys;
     }
 
     @Override
     public String[] values() {
-        return null;
+        String[] values = new String[size];
+        Node current = first;
+        for (int i = 0; i < size; i++) {
+            values[i] = current.getValue().getValue();
+            current = current.getNext();
+        }
+        return values;
     }
 
     @Override
     public String remove(int key) {
+        if (first == null) {
+            return null;
+        }
+        Node prev = null;
+        String value;
+        if (first.getValue().getKey() == key) {
+            value = first.getValue().getValue();
+            first = first.getNext();
+            size--;
+            return value;
+        }
+
+        Node current = first;
+        while (current.getNext() != null) {
+            prev = current;
+            current = current.getNext();
+            if (current.getValue().getKey() == key) {
+                value = current.getValue().getValue();
+                prev.setNext(current.getNext());
+                size--;
+                return value;
+            }
+        }
         return null;
     }
 
     @Override
     public int size() {
-        return 0;
+        return size;
     }
 }
