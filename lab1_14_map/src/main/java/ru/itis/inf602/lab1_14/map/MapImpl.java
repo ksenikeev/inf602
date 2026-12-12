@@ -30,24 +30,29 @@ public class MapImpl implements IMap {
             current = current.getNext();
         }
         return null;
-
     }
 
     @Override
     public void put(int key, String value) {
         Node current = findNodeByKey(key);
         if (current == null) {
+            // добавляем новый узел
             add(new EntryImpl(key, value));
         } else {
+            // изменяем значение в найденном по ключу узле (ключ сохраниться, значение изменится)
             current.setValue(new EntryImpl(key, value));
         }
-
-
     }
 
     @Override
-    public String get(int key) {
-        return null;
+    public String get(int key) throws KeyNotFoundException {
+        Node node = findNodeByKey(key);
+        if (node != null) {
+            return node.getValue().getValue();
+        }
+        else {
+            throw new KeyNotFoundException("Значение по ключу" + key + " не найдено.");
+        }
     }
 
     @Override
